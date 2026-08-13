@@ -1,67 +1,47 @@
-# Third-party notices
+# 第三者ソフトウェアに関する注意事項
 
-This repository is intentionally source-only. It does not include a .NET
-runtime, Windows system DLLs, Windows SDK files, NuGet package contents, or
-published application binaries.
+このリポジトリはソースコードのみを公開しています。.NET runtime、Windows のシステム DLL、Windows SDK ファイル、NuGet パッケージ本体、ビルド済みアプリケーションは含めていません。
 
-## Microsoft .NET and Windows Forms
+## Microsoft .NET / Windows Forms
 
-The application targets `net9.0-windows` and uses the .NET SDK, the .NET
-Base Class Library, `System.Drawing`, and Windows Forms. These are referenced
-through the installed SDK/framework; their source or runtime binaries are not
-vendored in this repository.
+本アプリは `net9.0-windows` を対象とし、.NET SDK、.NET Base Class Library、`System.Drawing`、Windows Forms を利用しています。これらはインストール済みの SDK / framework を参照しており、ソースコードや runtime binary をこのリポジトリ内に同梱していません。
 
-- .NET runtime repository and license: <https://github.com/dotnet/runtime>
-- Windows Forms repository and license: <https://github.com/dotnet/winforms>
-- .NET license information, including the distinction between source,
-  package distributions, and Windows product distributions:
-  <https://github.com/dotnet/core/blob/main/license-information.md>
+- .NET runtime とライセンス: <https://github.com/dotnet/runtime>
+- Windows Forms とライセンス: <https://github.com/dotnet/winforms>
+- .NET のライセンス情報: <https://github.com/dotnet/core/blob/main/license-information.md>
 
-The upstream .NET projects identify their source under the MIT license. The
-terms applicable to a separately redistributed Windows .NET runtime or a
-self-contained publish are a distribution concern and are deliberately not
-included in this source-only repository. Users who create a binary release
-should review the current .NET asset licensing and third-party notices for
-the exact SDK/runtime version they publish.
+.NET の各 upstream project のソースコードは MIT License として公開されています。一方、Windows 向け .NET runtime の再配布や self-contained publish を行う場合の条件は、ソースコードのみを公開する本リポジトリとは別の配布上の問題です。
 
-## Windows OCR / WinRT APIs
+バイナリを配布する場合は、実際に使用する SDK / runtime version に対する最新のライセンス情報と third-party notices を確認してください。
 
-The application calls the Windows Runtime `Windows.Media.Ocr.OcrEngine` API
-through a short PowerShell bridge generated at runtime. It does not copy the
-Windows Runtime implementation or OCR language data into the repository.
+## Windows OCR / WinRT API
 
-- `OcrEngine` API reference: <https://learn.microsoft.com/en-us/uwp/api/windows.media.ocr.ocrengine>
-- `Windows.Media.Ocr` namespace reference: <https://learn.microsoft.com/en-us/uwp/api/windows.media.ocr>
+本アプリは実行時に生成する短い PowerShell bridge を通して、Windows Runtime の `Windows.Media.Ocr.OcrEngine` API を利用します。
 
-The API is part of Windows and is used as an installed operating-system
-facility. Windows licensing and redistribution terms are outside the scope
-of this repository; no Windows component is redistributed here.
+Windows Runtime の実装や OCR 言語データはリポジトリに含めていません。
 
-## Build-time SDK package observed in the original workspace
+- `OcrEngine` API: <https://learn.microsoft.com/en-us/uwp/api/windows.media.ocr.ocrengine>
+- `Windows.Media.Ocr` namespace: <https://learn.microsoft.com/en-us/uwp/api/windows.media.ocr>
 
-The clean public clone has no resolved package libraries in its restore assets
-and the project has no direct `PackageReference`. The original workspace did
-contain a generated restore-assets record for the following SDK build-time
-package from an earlier build:
+これらは Windows に標準で提供される機能として利用しており、Windows コンポーネント自体を再配布しているわけではありません。
 
-- `Microsoft.NET.ILLink.Tasks` 9.0.17 — MIT license as listed by NuGet:
+## ビルド時に確認された SDK パッケージ
+
+公開版プロジェクトには直接の `PackageReference` はありません。
+
+元の作業環境では、以前のビルドで生成された restore assets 内に次の SDK build-time package が記録されていました。
+
+- `Microsoft.NET.ILLink.Tasks` 9.0.17 — NuGet 上では MIT License
   <https://www.nuget.org/packages/Microsoft.NET.ILLink.Tasks/9.0.17>
 
-It was not a direct `PackageReference`, is not committed to this repository,
-and is not required as a vendored dependency. The exact transitive SDK package
-version may change with the installed .NET SDK.
+これは直接参照しているパッケージではなく、リポジトリにも同梱していません。実際に使用されるバージョンはインストール済み .NET SDK によって変わる可能性があります。
 
-## Components intentionally excluded
+## 公開対象外のコンポーネント
 
-The original workspace contained a release-only `ReleaseObfuscator` project
-which referenced `Mono.Cecil` from a machine-local NuGet cache. The obfuscator,
-its cached DLL, the license issuer, and the sale-build script are not part of
-this public repository. `Mono.Cecil` is commonly distributed under the MIT
-license, but excluding the unrelated release tool avoids a machine-specific
-reference and avoids implying that the public repository distributes a
-binary-rewriting tool.
+元の作業環境には、販売用ビルドでのみ利用していた `ReleaseObfuscator` プロジェクトがあり、ローカルの NuGet cache から `Mono.Cecil` を参照していました。
 
-- Mono.Cecil package information: <https://www.nuget.org/packages/Mono.Cecil>
+この難読化ツール、関連 DLL、ライセンス発行ツール、販売用ビルドスクリプトは本公開リポジトリには含めていません。
 
-No other external NuGet package, vendored source library, or third-party
-binary is included in this repository.
+- Mono.Cecil: <https://www.nuget.org/packages/Mono.Cecil>
+
+その他の外部 NuGet package、第三者ソースライブラリ、第三者バイナリも本リポジトリには同梱していません。
