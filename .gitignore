@@ -1,0 +1,39 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+*.pdb
+
+# Local runtime state and generated diagnostics
+.tmp/
+.dotnet-home/
+.nuget-packages/
+artifacts/
+publish/
+dist/
+settings.json
+license.json
+
+# Secrets and machine-specific credentials
+*.pem
+*.key
+*.pfx
+private-keys/
+
+# VRChat logs, OCR captures, and screenshots
+output_log_*.txt
+*.log
+*.png
+*.jpg
+*.jpeg
+*.bmp
+*.gif
+
+# Published/bundled binaries and archives
+*.exe
+*.dll
+*.zip
+*.tar
+*.7z
