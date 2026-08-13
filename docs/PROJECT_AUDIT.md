@@ -1,91 +1,74 @@
-# Public repository audit
+# 公開リポジトリ監査メモ
 
-Audit date: 2026-08-13
+監査日: 2026-08-13
 
-## Main implementation decision
+## 公開している実装
 
-The C# WinForms implementation under `src/VrcRecentOcrChecker/` is the
-application source in this public repository. It contains screen capture,
-image processing, Windows OCR
-integration, structured OCR parsing, fallback parsing, name normalization,
-one-to-one matching, settings, diagnostics, and a self-test entry point.
+この公開リポジトリでは、`src/VrcRecentOcrChecker/` 以下の C# / WinForms 実装をアプリ本体として公開しています。
 
-The original workspace also contained a large single-file PowerShell
-implementation. It was an earlier implementation and is not included here.
-The C# implementation still invokes `powershell.exe` at runtime for the
-Windows OCR bridge, but the old PowerShell application itself is not required
-as a source file.
+主な処理は以下です。
 
-## Files included
+- 画面キャプチャ
+- OCR 前の画像処理
+- Windows OCR の呼び出し
+- OCR 結果の解析
+- 名前の正規化・照合
+- 設定保存
+- 診断ログ
+- セルフテスト
+
+元の作業環境には初期版の PowerShell 実装もありましたが、現在の公開版には含めていません。C# 実装では Windows OCR を呼び出すために実行時に `powershell.exe` を利用します。
+
+## 公開対象
 
 - `src/VrcRecentOcrChecker/*.cs`
 - `src/VrcRecentOcrChecker/VrcRecentOcrChecker.csproj`
-- Documentation and repository metadata in the repository root
+- README、ライセンス、その他の公開用ドキュメント
 
-## Files excluded from publication
+## 公開対象外
 
-- The old `Start-VrcRecentOcrChecker.ps1` application and its launcher
-- `Start.bat`
-- The sale-build and obfuscation scripts
-- The license issuer and machine-local release obfuscator projects
-- `bin/`, `obj/`, publish folders, runtime-expanded files, and PDB files
-- Published EXE/DLL files and archive files
-- `settings.json`, license files, and all `.tmp` data
-- VRChat logs, OCR diagnostic logs, OCR captures, and screenshots
-- The original nested Git metadata and its history
-- The unrelated `vrc-qvpen-writer` project
+以下は公開リポジトリには含めていません。
 
-The original workspace is left intact. This directory is a source-only copy;
-the original local history is not carried into the public history.
+- 旧 PowerShell 版アプリとランチャー
+- 販売用ビルド・難読化関連スクリプト
+- ライセンス発行関連ツール
+- `bin/`、`obj/`、publish 出力、PDB 等の生成物
+- 公開済み EXE / DLL / archive
+- ローカル設定や一時ファイル
+- VRChat ログ、OCR 診断ログ、キャプチャ画像、スクリーンショット
+- 元の Git 履歴
+- 本ツールと無関係な別プロジェクト
 
-## Privacy and secret review
+## プライバシー・機密情報の確認
 
-The source tree was checked for the following classes of data:
+公開前に、以下のような情報が含まれていないことを確認しています。
 
-- VRChat output logs and OCR diagnostic data
-- real display names and VRChat user IDs
-- Windows user names, absolute build paths, and machine-specific files
-- API keys, tokens, cookies, credentials, and private keys
-- license JSON files and device-bound license data
-- screenshots and other image captures
+- 実際の VRChat ログや OCR 診断データ
+- 実在ユーザーの表示名や User ID
+- Windows ユーザー名や端末固有パス
+- API キー、トークン、Cookie、認証情報、秘密鍵
+- ライセンス情報や端末固有データ
+- スクリーンショット等の画像
 
-The local workspace contained private-key material, settings containing
-ignored-user data, generated logs, published binaries, and screenshots. None
-of those files is copied into this repository. Synthetic sample names and
-synthetic IDs used by the self-test are retained because they are test data,
-not captured VRChat data.
+セルフテストに含まれる名前や ID は合成したテストデータです。
 
-The public repository also ignores local settings, logs, images, secrets,
-build output, binaries, and archives.
+## 依存関係
 
-## Dependency and redistribution review
+メインプロジェクトには直接の `PackageReference` や外部 DLL 参照はなく、インストール済みの .NET SDK と Windows API を利用します。
 
-The main project has no direct `PackageReference` or DLL reference. The clean
-public clone resolved no package libraries and uses the installed .NET SDK and
-Windows APIs. A generated restore-assets record for
-`Microsoft.NET.ILLink.Tasks` was observed in the original workspace; it is
-not committed or copied into the repository. See
-[THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) for sources and
-redistribution notes.
+.NET runtime、Windows SDK ファイル、Windows DLL、OCR 言語データ、NuGet cache、ビルド済みアプリはリポジトリに含めていません。
 
-No .NET runtime, Windows SDK file, Windows system DLL, OCR language pack,
-NuGet cache, or published binary is included. The repository is source-only;
-no GitHub Release binary is included.
+依存関係と再配布に関する詳細は [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) を参照してください。
 
-## Project license decision
+## ライセンス
 
-The repository uses the MIT license. The audit found no copied third-party
-source in the selected C# implementation, and the project depends on
-platform APIs rather than vendored libraries. The third-party runtime/API
-notices are documented separately. If a future change copies source code or
-ships a self-contained runtime, the dependency and notice review must be
-updated before distributing it.
+本プロジェクトのソースコードは MIT License で公開しています。
 
-## Validation performed
+現在の公開対象 C# コードには、第三者ソースコードをコピーして含めている箇所は確認されていません。将来、外部ソースコードの取り込みや self-contained runtime の同梱を行う場合は、配布前に依存関係とライセンスを再確認する必要があります。
 
-- Release build of the selected C# project completed with zero warnings and
-  zero errors.
-- The C# self-test completed successfully, including Windows OCR availability,
-  OCR text recognition, normalization, matching, and settings checks.
-- The public working tree was searched for generated output, logs, secrets,
-  absolute paths, and stale sale-build references.
+## 確認内容
+
+- Release ビルド: warning 0 / error 0
+- C# セルフテスト成功
+- Windows OCR の利用可否、OCR、名前正規化、照合、設定処理を確認
+- 公開ツリー内に生成物、ログ、秘密情報、端末固有パスが残っていないことを確認
