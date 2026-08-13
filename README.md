@@ -21,6 +21,16 @@ All processing is local. The application does not call the VRChat API, automate 
 - Windows PowerShell and Windows OCR support
 - Local VRChat log files
 
+## Usage
+
+1. Start VRChat and enter the instance you want to check.
+2. Start VRC Recent OCR Checker and reload the VRChat log to obtain the current instance users.
+3. Open **Social > Recent** in VRChat.
+4. Start OCR from the application. On the first run, select the area containing the Recent user cards.
+5. Confirm the selected area; it can be reused for later scans.
+6. Review the recognized names and entries that could not be matched confidently.
+7. To scan more Recent entries, scroll the Recent list and run OCR again using the saved area.
+
 ## Build
 
 ```powershell
